@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Universe ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: #1a1a1a; /* Dark theme က ပိုပြီး အလေးအနက်ဆန်စေတယ် */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: white;
+            overflow: hidden;
+        }
+
+        /* နှလုံးသားလေးတွေ ကြွေတဲ့ Animation */
+        .heart-bg {
+            position: absolute;
+            top: -10%;
+            color: #ff4d4d;
+            font-size: 20px;
+            animation: fall linear forwards;
+            z-index: 1;
+        }
+        @keyframes fall {
+            to { transform: translateY(110vh); }
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 25px 45px rgba(0,0,0,0.2);
+            max-width: 400px;
+            animation: fadeIn 2s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 { font-size: 1.8rem; color: #ff4d4d; margin-bottom: 20px; }
+        p { font-size: 1.1rem; line-height: 1.6; color: #eeeeee; }
+
+        .quote {
+            margin: 30px 0;
+            font-style: italic;
+            font-size: 0.95rem;
+            color: #ffadad;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding: 15px 0;
+        }
+
+        .btns { margin-top: 30px; }
+        button {
+            padding: 12px 25px;
+            font-size: 1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        #yesBtn { background: #ff4d4d; color: white; box-shadow: 0 0 15px #ff4d4d; }
+        #noBtn { background: transparent; color: #ccc; margin-left: 10px; border: 1px solid #555; }
+
+        #success-msg { display: none; animation: pop 0.5s ease-out; }
+        @keyframes pop {
+            0% { transform: scale(0.5); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="mainBox">
+        <h1 id="title">ကိုကို့ရဲ့ အနာဂတ်မှာ <br>ဘေဘီ ရှိနေပေးမလား?</h1>
+        <p>ကိုကို ဘေဘီ့ကို အရမ်းချစ်တယ်...</p>
+        
+        <div class="quote">
+            "Even if I get the opportunities to shine with the stars, <br>
+            I would still choose to sit under the rain with you."
+        </div>
+
+        <div class="btns">
+            <button id="yesBtn" onclick="showLove()">Yes, I will! ❤️</button>
+            <button id="noBtn" onmouseover="moveNo()">No</button>
+        </div>
+    </div>
+
+    <div id="success-msg" style="text-align: center; z-index: 100;">
+        <h1 style="font-size: 3rem;">I love you too! 💍</h1>
+        <p>You've made me the luckiest man alive.</p>
+    </div>
+
+    <script>
+        // နှလုံးသားလေးတွေ ဖန်တီးပေးတဲ့ function
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-bg');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+            heart.style.opacity = Math.random();
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }
+        setInterval(createHeart, 300);
+
+        // No ခလုတ်ကို လိုက်ဖမ်းလို့မရအောင် လုပ်တာ
+        function moveNo() {
+            const btn = document.getElementById('noBtn');
+            btn.style.position = 'absolute';
+            btn.style.left = Math.random() * 80 + 'vw';
+            btn.style.top = Math.random() * 80 + 'vh';
+        }
+
+        // Yes နှိပ်ရင် ဖြစ်လာမှာ
+        function showLove() {
+            document.getElementById('mainBox').style.display = 'none';
+            document.getElementById('success-msg').style.display = 'block';
+            document.body.style.background = '#ff4d4d'; // နောက်ခံကို အနီရောင်ပြောင်းလိုက်မယ်
+        }
+    </script>
+</body>
+</html>
